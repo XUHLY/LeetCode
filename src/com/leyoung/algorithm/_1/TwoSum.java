@@ -1,4 +1,4 @@
-package com.leyoung.algorithm;
+package com.leyoung.algorithm._1;
 
 import java.util.Arrays;
 import java.util.HashMap;
