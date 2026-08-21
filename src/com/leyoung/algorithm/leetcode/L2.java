@@ -1,11 +1,11 @@
-package com.leyoung.algorithm._2;
+package com.leyoung.algorithm.leetcode;
 
 /**
  * @author huangliyang
- * @description
+ * @description 2、两数相加
  * @date 2021/11/10
  */
-public class AddTwoNumbers {
+public class L2 {
 
 
     public static ListNode addTwoNumbers(ListNode l1, ListNode l2) {
@@ -62,12 +62,45 @@ public class AddTwoNumbers {
      * 著作权归领扣网络所有。商业转载请联系官方授权，非商业转载请注明出处。
      */
     public static void main(String[] args) {
-        ListNode l1 = ListNode.getListNode(1,2,3);
-        ListNode l2 = ListNode.getListNode(1,2,3);
+        ListNode l1 = ListNode.getListNode(1, 2, 3);
+        ListNode l2 = ListNode.getListNode(1, 2, 3);
 
         ListNode result = addTwoNumbers(l1, l2);
 
         System.out.println(result.toString());
+    }
+
+
+    public static class ListNode {
+        int val;
+        ListNode next;
+
+        ListNode() {
+        }
+
+        ListNode(int val) {
+            this.val = val;
+        }
+
+        public static ListNode getListNode(int... val) {
+            ListNode head = null;
+            ListNode tail = null;
+
+            for (int e : val) {
+                if (head == null) {
+                    head = tail = new ListNode(e);
+                } else {
+                    tail.next = new ListNode(e);
+                    tail = tail.next;
+                }
+            }
+            return head;
+        }
+
+        ListNode(int val, ListNode next) {
+            this.val = val;
+            this.next = next;
+        }
     }
 }
 

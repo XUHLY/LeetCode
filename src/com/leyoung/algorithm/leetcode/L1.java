@@ -1,4 +1,4 @@
-package com.leyoung.algorithm._1;
+package com.leyoung.algorithm.leetcode;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -9,7 +9,7 @@ import java.util.Map;
  * @description 1、两数之和
  * @date 2021/6/18
  */
-public class TwoSum {
+public class L1 {
 
     /**
      * 方法一：暴力破解
