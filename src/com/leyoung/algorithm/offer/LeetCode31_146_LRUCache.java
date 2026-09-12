@@ -5,6 +5,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * 自己实现的  超时
+ */
 class LeetCode31_146_LRUCache {
     Map<Integer, Integer> dataMap = new HashMap<>();
 

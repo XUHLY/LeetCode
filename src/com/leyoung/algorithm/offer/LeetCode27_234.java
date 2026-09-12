@@ -1,5 +1,6 @@
 package com.leyoung.algorithm.offer;
 
+
 class LeetCode27_234 {
 
     public boolean isPalindrome(ListNode head) {
@@ -18,7 +19,7 @@ class LeetCode27_234 {
         ListNode pre = head;
         ListNode back = secondHalf;
         boolean result = true;
-        while (back.next != null) {
+        while (result && back != null) {
             if (pre.val != back.val) {
                 // 两者同步移动比较  遇到不同的代表不是回文
                 result = false;

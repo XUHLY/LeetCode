@@ -3,6 +3,9 @@ package com.leyoung.algorithm.offer;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * 官解   map + 双向链表
+ */
 class LeetCode31_146_LRUCache2 {
 
     static class LinkListNode {
@@ -147,4 +150,10 @@ class LeetCode31_146_LRUCache2 {
 //        System.out.println(obj.get(2));
 
     }
+
+    public int maxDepth(LeetCode46_199.TreeNode root) {
+        return root == null ? 0
+                : Math.max(maxDepth(root.left), maxDepth(root.right)) + 1;
+    }
+
 }

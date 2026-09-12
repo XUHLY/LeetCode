@@ -12,7 +12,7 @@ public class LeetCode10_560 {
 
 
     /**
-     * 错误  原题可以包含小数
+     * 错误  原题可以包含负数
      * 滑动窗口不适用
      *
      * @param nums
@@ -67,7 +67,6 @@ public class LeetCode10_560 {
         }
 
         return count;
-
     }
 
     public static void main(String[] args) {
