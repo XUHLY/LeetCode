@@ -36,7 +36,6 @@ class LeetCode31_146_LRUCache2 {
     Map<Integer, LinkListNode> cache = new HashMap<>();
 
     int capacity;
-
     LinkListNode head_jock;
     LinkListNode tail_jock;
 
@@ -60,22 +59,22 @@ class LeetCode31_146_LRUCache2 {
         return cache.get(key).val;
     }
 
-
     public void put(int key, int value) {
-        if (cache.size() == capacity && !cache.containsKey(key)) {
+        if (cache.containsKey(key)) {
+            LinkListNode exist = cache.get(key);
+            exist.val = value;
+            toHead(exist);
+            return;
+        }
+        // 容量满，淘汰尾部
+        if (cache.size() == capacity) {
             LinkListNode removedNode = removeTail();
             cache.remove(removedNode.key);
         }
-
-        LinkListNode exist = cache.get(key);
-        if (exist != null) {
-            exist.val = value;
-            toHead(exist);
-        } else {
-            LinkListNode newNode = new LinkListNode(key,value);
-            toHead(newNode);
-            cache.put(key, newNode);
-        }
+        LinkListNode newNode = new LinkListNode(key, value);
+        // 新建节点：直接插入头部，不要调用toHead！
+        addNewNodeToHead(newNode);
+        cache.put(key, newNode);
     }
 
     private LinkListNode removeTail() {
@@ -88,31 +87,35 @@ class LeetCode31_146_LRUCache2 {
         return currTail;
     }
 
+    // 新增方法：全新节点插入头部
+    private void addNewNodeToHead(LinkListNode node) {
+        LinkListNode currHead = head_jock.next;
+        node.pre = head_jock;
+        node.next = currHead;
+        head_jock.next = node;
+        currHead.pre = node;
+    }
 
+    // toHead：仅用于【链表上已存在的节点】移动到头部
     private void toHead(LinkListNode node) {
         LinkListNode currHead = head_jock.next;
         LinkListNode currNext = node.next;
         LinkListNode currPre = node.pre;
 
-        // 当前只有一个元素，无需移动
-        if (currNext == tail_jock && currPre == head_jock) {
+        // 当前节点已经是最前面，无需移动
+        if (currPre == head_jock) {
             return;
         }
 
+        // 第一步：摘除原位置
+        currPre.next = currNext;
+        currNext.pre = currPre;
 
-        // 当前节点  伪头结点和原头节点 中间相连    相当与移到头
+        // 第二步：插入到虚拟头后面
         head_jock.next = node;
-
         node.pre = head_jock;
         node.next = currHead;
         currHead.pre = node;
-
-        // 当前节点移动走后重新连起来
-        if (currNext != null && currPre != null) {
-            currNext.pre = currPre;
-            currPre.next = currNext;
-        }
-
     }
 
     public static void main(String[] args) {
@@ -148,12 +151,5 @@ class LeetCode31_146_LRUCache2 {
 //
 //        System.out.println(obj.get(1));
 //        System.out.println(obj.get(2));
-
     }
-
-    public int maxDepth(LeetCode46_199.TreeNode root) {
-        return root == null ? 0
-                : Math.max(maxDepth(root.left), maxDepth(root.right)) + 1;
-    }
-
 }

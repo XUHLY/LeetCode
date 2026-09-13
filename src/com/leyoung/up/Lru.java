@@ -96,16 +96,18 @@ public class Lru {
             return;
         }
 
+        if (currNext != null && currPre != null) {
+            currPre.next = currNext;
+            currNext.pre = currPre;
+        }
+
         // 当前节点移到头节点
         jockHead.next = node;
         node.next = currHead;
         currHead.pre = node;
         node.pre = jockHead;
 
-        if (currNext != null && currPre != null) {
-            currPre.next = currNext;
-            currNext.pre = currPre;
-        }
+
 
         /*LinkedNode currPre = node.pre;
         LinkedNode currNext = node.next;
