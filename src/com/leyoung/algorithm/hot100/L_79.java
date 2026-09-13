@@ -18,14 +18,20 @@ public class L_79 {
         boolean[][] visited = new boolean[rowLen][colLen];
         for (int row = 0; row < rowLen; row++) {
             for (int col = 0; col < colLen; col++) {
-                visited[row][col] = true;
-                StringBuilder path = new StringBuilder();
-                path.append(board[row][col]);
-                backtract(row, col, board, path, word, visited);
-                visited[row][col] = false;
+                // 只在首字母匹配时才开启回溯
+                if (board[row][col] == word.charAt(0)) {
+                    visited[row][col] = true;
+                    StringBuilder path = new StringBuilder();
+                    path.append(board[row][col]);
+                    backtract(row, col, board, path, word, visited);
+                    visited[row][col] = false;
+                    // 已经找到，直接提前返回
+                    if (flag) {
+                        return true;
+                    }
+                }
             }
         }
-
 
         return flag;
     }
@@ -48,27 +54,26 @@ public class L_79 {
             int rd = direction[0];
             int cd = direction[1];
 
-            currRow = currRow + rd;
-            currCol = currCol + cd;
+            // =========修复重点：用临时变量nr nc，不修改currRow currCol！=======
+            int nr = currRow + rd;
+            int nc = currCol + cd;
 
-            if (currRow < 0 || currRow >= board.length
-                    || currCol < 0 || currCol >= board[0].length) {
+            if (nr < 0 || nr >= board.length
+                    || nc < 0 || nc >= board[0].length) {
                 continue;
             }
 
-            if (visited[currRow][currCol]) {
+            if (visited[nr][nc]) {
                 continue;
             }
 
-            visited[currRow][currCol] = true;
-            path.append(board[currRow][currCol]);
-            backtract(currRow, currCol, board, path, word, visited);
+            visited[nr][nc] = true;
+            path.append(board[nr][nc]);
+            backtract(nr, nc, board, path, word, visited);
             path.deleteCharAt(path.length() - 1);
-            visited[currRow][currCol] = false;
+            visited[nr][nc] = false;
 
         }
-
-
     }
 
     public static void main(String[] args) {
